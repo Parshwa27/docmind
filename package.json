@@ -1,0 +1,27 @@
+{
+  "name": "docmind",
+  "version": "1.0.0",
+  "description": "RAG Q&amp;A project",
+  "private": true,
+  "scripts": {
+    "spec:list": "openspec list",
+    "spec:show": "openspec show build-week-1-rag-ingestion",
+    "spec:validate": "openspec validate build-week-1-rag-ingestion",
+    "spec:new": "openspec new change",
+    "spec:status": "openspec status --change build-week-1-rag-ingestion"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Parshwa27/docmind.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Parshwa27/docmind/issues"
+  },
+  "homepage": "https://github.com/Parshwa27/docmind#readme",
+  "devDependencies": {
+    "@fission-ai/openspec": "^1.4.1"
+  }
+}

@@ -1,24 +1,36 @@
-# Compiled class file
-*.class
+# Dependencies
+node_modules/
+.docmind/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
 
-# Log file
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Build and cache output
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+backend/data/
+
+# Logs
 *.log
+npm-debug.log*
 
-# BlueJ files
-*.ctxt
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
 
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
-*.jar
-*.war
-*.nar
-*.ear
+# Archives
 *.zip
 *.tar.gz
 *.rar
-
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-replay_pid*

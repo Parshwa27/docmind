@@ -62,6 +62,14 @@ Ingest and index locally with sentence-transformers plus Chroma:
 curl -F "file=@sample.txt" "http://127.0.0.1:8000/api/v1/ingest/documents?index=true"
 ```
 
+Retrieve matching chunks from indexed documents:
+
+```bash
+curl -X POST "http://127.0.0.1:8000/api/v1/retrieve" \
+  -H "Content-Type: application/json" \
+  -d '{"question":"What is this document about?","top_k":5}'
+```
+
 The first local indexed request may take longer because the embedding model needs
 to be downloaded and cached. After that, indexing runs locally without OpenAI,
 Pinecone, AWS, API quota, or per-request cost.

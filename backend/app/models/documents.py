@@ -19,6 +19,15 @@ class DocumentChunk(BaseModel):
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 
+class ChunkSearchResult(BaseModel):
+    chunk_id: str
+    document_id: str
+    chunk_index: int
+    text: str
+    distance: float
+    metadata: dict[str, Any] = Field(default_factory=dict)
+
+
 class IngestionResult(BaseModel):
     document: DocumentMetadata
     chunks: list[DocumentChunk]

@@ -1,22 +1,20 @@
-# API
+# Web API
 fastapi==0.116.1
 uvicorn[standard]==0.35.0
 python-multipart==0.0.20
 
-# Configuration
+# Configuration and document processing
 pydantic==2.11.7
 pydantic-settings==2.10.1
 python-dotenv==1.1.1
-
-# Local RAG providers
-sentence-transformers==5.1.2
-chromadb==1.1.1
-
-# Document parsing
 pypdf==5.7.0
 
-# Testing and dev quality
+# Local RAG stack
+chromadb==1.1.1
+sentence-transformers==5.1.2
+
+# Tests
+httpx==0.28.1
 pytest==8.4.1
 pytest-asyncio==1.0.0
-httpx==0.28.1
 ruff==0.12.2

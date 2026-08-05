@@ -1,8 +1,8 @@
 ## Context
 
-DocMind already has an OpenSpec setup change and a dependency file for a Python backend. This change starts the Week 1 application build by creating a small but real FastAPI backend that can support the first RAG milestone: ingest a document, extract text, chunk it with metadata, and define clear boundaries for embeddings and Pinecone indexing.
+DocMind already has an OpenSpec setup change and a dependency file for a Python backend. This change starts the Week 1 application build by creating a small but real FastAPI backend that can support the first RAG milestone: ingest a document, extract text, chunk it with metadata, and define clear boundaries for local embeddings and Chroma indexing.
 
-The current machine has a working Homebrew Python 3.13 environment and a local `.docmind` virtual environment. AWS CLI remains a separate concern because the Homebrew `awscli` formula is tied to the broken Python 3.14 package, so this change treats S3 as a later adapter and keeps local ingestion first.
+The current machine has a working Homebrew Python 3.13 environment and a local `.docmind` virtual environment. This change intentionally avoids paid external AI/vector services by using `sentence-transformers` for embeddings and Chroma for local persistent vector storage.
 
 ## Goals / Non-Goals
 
@@ -14,15 +14,15 @@ The current machine has a working Homebrew Python 3.13 environment and a local `
 - Support local document ingestion for initial demo files.
 - Extract text from `.txt`, `.md`, and `.pdf` files.
 - Split extracted text into deterministic chunks with document metadata.
-- Define OpenAI embedding and Pinecone indexing service boundaries.
+- Define local embedding and Chroma indexing service boundaries.
 - Add tests that prove the local pieces work without external credentials.
 
 **Non-Goals:**
 
 - Build the React frontend.
 - Generate final GPT answers with citations.
-- Require live OpenAI or Pinecone calls in unit tests.
-- Complete S3 upload or AWS deployment.
+- Require live external AI or vector database calls in unit tests.
+- Complete cloud upload or deployment.
 - Build Docker or EC2 infrastructure.
 
 ## Decisions
@@ -37,7 +37,7 @@ The current machine has a working Homebrew Python 3.13 environment and a local `
 
 3. Make local ingestion the first storage path.
 
-   Rationale: It lets Week 1 progress without AWS CLI or S3 credentials. The ingestion service will still retain source metadata so S3 can be added later without changing chunk contracts.
+   Rationale: It lets Week 1 progress without cloud credentials. The ingestion service still retains source metadata so cloud storage can be added later without changing chunk contracts.
 
 4. Persist local uploads during development.
 
@@ -49,7 +49,7 @@ The current machine has a working Homebrew Python 3.13 environment and a local `
 
 6. Keep embedding and vector store integrations behind adapters.
 
-   Rationale: Unit tests can validate chunking and orchestration without paid external calls, while adapters can be integration-tested separately once credentials exist.
+   Rationale: Unit tests can validate chunking and orchestration without loading large local models or touching Chroma, while adapters can be integration-tested separately.
 
 7. Store chunk metadata alongside chunk text.
 
@@ -61,17 +61,17 @@ The current machine has a working Homebrew Python 3.13 environment and a local `
 
 ## Risks / Trade-offs
 
-- External provider credentials may be missing -> Mitigation: tests cover local logic and adapters fail with clear configuration errors.
+- Local embedding model may need a first-run download -> Mitigation: document the initial cache step and support `LOCAL_EMBEDDING_LOCAL_FILES_ONLY=true` after caching.
 - PDF extraction quality varies by document -> Mitigation: start with text-based PDFs and return explicit extraction errors for unsupported/empty content.
 - Chunking parameters affect retrieval quality -> Mitigation: expose chunk size and overlap in settings and test deterministic behavior.
-- Python 3.14 remains broken for some Homebrew tools -> Mitigation: document and use Python 3.13 for local development until Homebrew/CLT is repaired.
+- Local vector data can grow over time -> Mitigation: persist Chroma under ignored `backend/data/` so it can be reset locally without affecting Git history.
 
 ## Migration Plan
 
 1. Add backend source and test files under `backend/`.
 2. Keep the app runnable locally with `uvicorn app.main:app --reload` from the `backend` directory.
 3. Add tests for settings, health route, text extraction, and chunking.
-4. Add adapter stubs for OpenAI and Pinecone that can be wired to credentials in a follow-up slice.
+4. Add local embedding and Chroma vector store adapters.
 5. Validate that the backend starts and tests pass locally.
 
 ## Open Questions

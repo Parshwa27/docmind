@@ -17,9 +17,9 @@
 ## 3. Vector Indexing Boundaries
 
 - [x] 3.1 Create Embedding Provider Interface
-- [x] 3.2 Implement OpenAI Embedding Provider Adapter
+- [x] 3.2 Implement Local Embedding Provider Adapter
 - [x] 3.3 Create Vector Store Interface
-- [x] 3.4 Implement Pinecone Vector Store Adapter
+- [x] 3.4 Implement Chroma Vector Store Adapter
 - [x] 3.5 Add Clear External Provider Error Handling
 
 ## 4. API Surface
